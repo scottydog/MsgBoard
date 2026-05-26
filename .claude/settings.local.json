@@ -6,7 +6,19 @@
       "PowerShell(code . *)",
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(ls -la \"c:\\\\Users\\\\scott_4tus2gh\\\\Documents\\\\code\\\\MsgBoard\\\\\" | head -30)",
+      "Read(//c/Users/scott_4tus2gh/Documents/code/**)",
+      "Bash(gh issue create --title 'Web UI: Server-rendered Jinja2 front-end with threaded message feed' --body ' *)",
+      "PowerShell($env:GITHUB_TOKEN; if \\(-not $env:GITHUB_TOKEN\\) { \"no token found\" })",
+      "PowerShell($env:GITHUB_TOKEN)",
+      "PowerShell(if \\(-not $env:GITHUB_TOKEN\\) { \"no token found\" })",
+      "PowerShell(& \"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" auth status)",
+      "PowerShell(& \"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" issue create --title \"Web UI: Server-rendered Jinja2 front-end with threaded message feed\" --body \"$\\(Get-Content 'c:\\\\Users\\\\scott_4tus2gh\\\\Documents\\\\code\\\\MsgBoard\\\\docs\\\\prd\\\\web-ui.md' -Raw\\)\" --label \"ready-for-agent\" 2>&1)",
+      "PowerShell(& \"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" label create \"ready-for-agent\" --color \"0075ca\" --description \"Ready for an agent to work on\")",
+      "PowerShell(& \"C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe\" issue create --title \"Web UI: Server-rendered Jinja2 front-end with threaded message feed\" --body \"$\\(Get-Content 'c:\\\\Users\\\\scott_4tus2gh\\\\Documents\\\\code\\\\MsgBoard\\\\docs\\\\prd\\\\web-ui.md' -Raw\\)\" --label \"ready-for-agent\")",
+      "PowerShell(git worktree add ..\\\\MsgBoard-web-ui -b feature/web-ui-issue-1)",
+      "PowerShell(git worktree remove ..\\\\MsgBoard-web-ui)"
     ]
   }
 }

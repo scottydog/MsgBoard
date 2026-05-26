@@ -5,8 +5,9 @@ MsgBoard is a simple message board application where users can post, view, and d
 ## Core entities
 
 - **User**: A person or account that interacts with the message board. Users can create messages and may perform actions like editing, deleting, or reacting to content depending on the application’s rules.
-- **Message**: A single post or comment authored by a user. A message contains text content, metadata such as author and timestamp, and may be associated with a board, topic, or thread.
-- **Thread**: A sequence of messages where one message replies to another. Threads preserve conversational structure and help users follow discussions.
+- **Message**: A single post or comment authored by a user. A message contains text content, metadata such as author and timestamp, and an optional `parent_id` referencing another message. Top-level messages have no parent; replies have a `parent_id`.
+- **Reply**: A message with a `parent_id` that references another message. Replies can be nested to unlimited depth, forming a tree.
+- **Thread**: A top-level message together with all of its direct and indirect replies. Threads can be arbitrarily deep.
 - **Session / Authentication**: The mechanism that identifies a user across requests. Sessions enable the application to determine who is posting, editing, or deleting messages.
 
 > Initial implementation focuses on the `Message` entity and uses a file-backed store instead of a database.
@@ -15,7 +16,7 @@ MsgBoard is a simple message board application where users can post, view, and d
 
 - **Posting a message**: A signed-in user creates a new message by submitting text and optional metadata. The message is stored with the author identity and creation timestamp.
 - **Viewing messages**: Users browse the board to see the latest messages, typically ordered by creation time. The message view may include author details, timestamps, and reply context.
-- **Replying to a message**: A user may reply to an existing message, creating a thread. Replies preserve a parent-child relationship so conversation context is maintained.
+- **Replying to a message**: A user may reply to any message (top-level or a reply), creating a nested thread. Replies preserve a parent-child relationship via `parent_id` so conversation context is maintained. Deleting a message cascades to all its replies.
 - **Editing / deleting messages**: Users can modify or remove their own messages. The application must enforce that only the original author (or an administrator) may change or delete a message.
 - **Authentication flow**: Users sign in to the system to gain access to posting and moderation features. Anonymous viewers are allowed to read messages.
 
@@ -24,7 +25,7 @@ MsgBoard is a simple message board application where users can post, view, and d
 - **Author**: The user who created a message.
 - **Post**: Another name for a message.
 - **Thread**: A linked sequence of messages formed by replies.
-- **Feed**: The list of messages presented to the user, often ordered by newest first.
+- **Feed**: The paginated list of top-level messages presented on the board, ordered newest first. Each feed page shows 50 top-level messages with all their replies inline.
 
 ## Constraints and assumptions
 
