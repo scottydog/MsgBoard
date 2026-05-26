@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_thread_node %}
+
+{% block title %}MsgBoard — Thread{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <a href="/" class="text-muted small">&larr; Back to feed</a>
+</div>
+
+{{ render_thread_node(root_node, reply_to) }}
+{% endblock %}

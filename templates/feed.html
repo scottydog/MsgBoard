@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_feed_node %}
+
+{% block title %}MsgBoard — Feed{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Feed</h2>
+  <a class="btn btn-primary btn-sm" href="/new">+ New Message</a>
+</div>
+
+{% if roots %}
+  {% for node in roots %}
+    {{ render_feed_node(node) }}
+  {% endfor %}
+{% else %}
+  <p class="text-muted">No messages yet. <a href="/new">Be the first to post.</a></p>
+{% endif %}
+
+{% if total_pages > 1 %}
+  <nav class="mt-4">
+    <ul class="pagination">
+      {% if page > 1 %}
+        <li class="page-item"><a class="page-link" href="?page={{ page - 1 }}">Previous</a></li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+      {% endif %}
+
+      {% for p in range(1, total_pages + 1) %}
+        <li class="page-item{% if p == page %} active{% endif %}">
+          <a class="page-link" href="?page={{ p }}">{{ p }}</a>
+        </li>
+      {% endfor %}
+
+      {% if page < total_pages %}
+        <li class="page-item"><a class="page-link" href="?page={{ page + 1 }}">Next</a></li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Next</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}
+{% endblock %}

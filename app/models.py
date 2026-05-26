@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 class MessageBase(BaseModel):
     content: str = Field(..., min_length=1, max_length=1000)
     author: Optional[str] = Field(default="anonymous", max_length=100)
+    parent_id: Optional[int] = Field(default=None)
 
 
 class MessageCreate(MessageBase):

@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from threading import Lock
-from typing import List, Optional
+from typing import List, Optional, Set
 
 from .models import Message, MessageCreate, MessageUpdate
 
@@ -62,6 +62,7 @@ def create_message(message_create: MessageCreate, path: Optional[Path] = None) -
             id=_next_id(messages),
             content=message_create.content,
             author=message_create.author,
+            parent_id=message_create.parent_id,
             created_at=now,
             updated_at=now,
         )
@@ -85,11 +86,41 @@ def update_message(message_id: int, message_update: MessageUpdate, path: Optiona
     return None
 
 
+def _collect_descendant_ids(parent_id: int, messages: List[Message], visited: Optional[Set[int]] = None) -> Set[int]:
+    if visited is None:
+        visited = set()
+    children = {m.id for m in messages if m.parent_id == parent_id and m.id not in visited}
+    visited |= children
+    for child_id in children:
+        _collect_descendant_ids(child_id, messages, visited)
+    return visited
+
+
 def delete_message(message_id: int, path: Optional[Path] = None) -> bool:
     with _LOCK:
         messages = _load_messages(path)
-        filtered = [message for message in messages if message.id != message_id]
-        if len(filtered) == len(messages):
+        to_delete = _collect_descendant_ids(message_id, messages)
+        to_delete.add(message_id)
+        original_len = len(messages)
+        filtered = [m for m in messages if m.id not in to_delete]
+        if len(filtered) == original_len:
             return False
         _save_messages(filtered, path)
         return True
+
+
+def get_thread_root_id(message_id: int, path: Optional[Path] = None) -> int:
+    """Traverse parent_id links to find the root of the thread."""
+    messages = _load_messages(path)
+    by_id = {m.id: m for m in messages}
+    current_id = message_id
+    seen: Set[int] = set()
+    while current_id in by_id:
+        msg = by_id[current_id]
+        if msg.parent_id is None or msg.parent_id not in by_id:
+            return current_id
+        if current_id in seen:
+            return current_id
+        seen.add(current_id)
+        current_id = msg.parent_id
+    return message_id
