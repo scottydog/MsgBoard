@@ -1,0 +1,16 @@
+[project]
+name = "msgboard"
+version = "0.1.0"
+description = "A simple Python message board application built with FastAPI and Pydantic."
+requires-python = ">=3.8"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.24.0",
+    "httpx>=0.24.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0",
+]
