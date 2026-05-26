@@ -1,0 +1,47 @@
+{% macro render_feed_node(node, depth=0) %}
+  <div{% if depth > 0 %} class="reply-indent mt-2"{% endif %}>
+    <div class="card mb-2">
+      <div class="card-body py-2">
+        <a class="text-decoration-none text-dark" href="/thread/{{ node.message.id }}">
+          {{ node.message.content[:100] }}{% if node.message.content|length > 100 %}…{% endif %}
+        </a>
+        <div class="text-muted small mt-1">by {{ node.message.author }}</div>
+      </div>
+    </div>
+    {% if node.replies %}
+      {% for reply in node.replies %}
+        {{ render_feed_node(reply, [depth + 1, 5] | min) }}
+      {% endfor %}
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro render_thread_node(node, reply_to, depth=0) %}
+  <div{% if depth > 0 %} class="reply-indent mt-2"{% endif %}>
+    <div class="card mb-2">
+      <div class="card-body py-2">
+        <p class="mb-1">{{ node.message.content }}</p>
+        <div class="text-muted small">by {{ node.message.author }}</div>
+        <a class="btn btn-sm btn-outline-secondary mt-2" href="?reply_to={{ node.message.id }}">Reply</a>
+      </div>
+    </div>
+    {% if reply_to == node.message.id %}
+      <div class="card mb-2 border-primary">
+        <div class="card-body py-2">
+          <form method="post" action="/thread/{{ node.message.id }}/reply">
+            <div class="mb-2">
+              <textarea name="content" class="form-control" rows="3" placeholder="Write a reply…" required maxlength="1000"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Post Reply</button>
+            <a href="?" class="btn btn-sm btn-link">Cancel</a>
+          </form>
+        </div>
+      </div>
+    {% endif %}
+    {% if node.replies %}
+      {% for reply in node.replies %}
+        {{ render_thread_node(reply, reply_to, [depth + 1, 5] | min) }}
+      {% endfor %}
+    {% endif %}
+  </div>
+{% endmacro %}

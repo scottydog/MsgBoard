@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}MsgBoard — New Message{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <h2 class="mb-4">New Message</h2>
+    <form method="post" action="/new">
+      <div class="mb-3">
+        <label for="content" class="form-label">Message</label>
+        <textarea id="content" name="content" class="form-control" rows="5"
+                  placeholder="What's on your mind?" required maxlength="1000"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Post</button>
+      <a href="/" class="btn btn-link">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
